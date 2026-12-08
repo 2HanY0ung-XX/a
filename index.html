@@ -45,14 +45,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 <div class="panelSection"><h3>사람 관리</h3><div id="adminPlayers"></div></div>
 <div class="panelSection"><h3>아이템 소환</h3><select class="in" id="spawnItem"></select><button class="b go" id="spawnBtn">내 앞에 소환</button></div>
 <div class="panelSection"><h3>플레이어 기능</h3><button class="b" id="flyBtn">비행 켜기</button><button class="b" id="tpSpawn">시작 지점으로 이동</button><p class="hint">비행 중 Space로 상승, Shift로 하강합니다. 멀티플레이 서버의 실제 강퇴/권한 변경은 서버 측 관리자 기능이 있어야 적용됩니다.</p></div>
-<button class="b" id="adminClose">닫기 (F2)</button></div></div>
+<button class="b" id="adminClose">닫기 (;)</button></div></div>
 <div class="ov" id="start" style="display:flex"><div class="card"><h2>🏙️ 도시 곡괭이</h2>
 <p style="margin:4px 0">초고층 아파트를 곡괭이로 부수고 들어가 노트북, TV, 드론, 모나리자 같은 물건과 자재를 모아 노점상에 파세요. 번 돈으로 곡괭이를 키우고 무기를 사요. 무기는 <b>기절</b>만 시켜요. 건물 안에는 주민과 경비원 NPC가 있어서 무기나 곡괭이로 쓰러뜨리면 돈을 얻어요. 90초마다 가능성 문제가 나오고, 맞히면 보너스 10,000원!</p>
 <input class="in" id="nick" maxlength="12" placeholder="닉네임"><input class="in" id="addr" maxlength="30" placeholder="서버 이름 예: myroom.craft.io"><input class="in" id="wsurl" style="font-size:13px" placeholder="서버 연결 주소">
 <div><button class="b go" id="bjoin">서버 입장</button><button class="b" id="bmake">서버 만들기</button><button class="b" id="bsolo">혼자 하기</button></div>
 <div id="msg" style="margin:8px 0;font-weight:600;min-height:20px"></div>
 <small>WASD 이동 · Space 점프(계단은 자동으로 올라가요) · 좌클릭 캐기/공격 · F 물건 줍기 · 1~4 도구 · E 노점상 · Q 문제 연습 · Z 그래픽 품질 (렉이 심하면 자동으로 낮춰요)</small></div></div>
-<div class="ov" id="pause"><div class="card"><h2>일시정지</h2><button class="b go" id="resume">계속하기</button><button class="b" id="openSettings">설정</button><button class="b" id="openAdmin">관리자 패널 (F2)</button><button class="b" id="leave">나가기</button></div></div>
+<div class="ov" id="pause"><div class="card"><h2>일시정지</h2><button class="b go" id="resume">계속하기</button><button class="b" id="openSettings">설정</button><button class="b" id="openAdmin">관리자 패널 (;)</button><button class="b" id="leave">나가기</button></div></div>
 <div class="ov" id="shop"><div class="card"><h2>🛒 노점상 <small>(E로 닫기)</small></h2><div id="sinfo" style="margin-bottom:8px"></div><div id="srows"></div><button class="b" id="sclose">닫기</button></div></div>
 <div class="ov" id="quiz"><div class="card"><h2>🎲 가능성 문제</h2><div id="qt" style="font-size:18px"></div><div id="vis"></div><div id="cs"></div><div id="fb" style="margin:8px 0;font-weight:600"></div><button class="b go" id="next" style="display:none">계속하기</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -238,10 +238,21 @@ $('volumeRange').oninput=e=>{masterVolume=+e.target.value/100;$('volumeVal').tex
 function showSettings(){document.exitPointerLock();$('settings').style.display='flex'}
 $('openSettings').onclick=showSettings;
 $('settingsClose').onclick=()=>{$('settings').style.display='none';if(state==='play')lock()};
-$('openAdmin').onclick=()=>showAdmin();
+$('openAdmin').onclick=()=>requestAdminLogin();
 $('adminClose').onclick=closeAdmin;
 let adminReturnState='play';
+let adminAuthenticated=false;
+function requestAdminLogin(){
+ if(state==='menu')return;
+ if($('admin').style.display==='flex'){closeAdmin();return;}
+ const password=window.prompt('관리자 비밀번호를 입력하세요.');
+ if(password===null)return;
+ if(password!=='anscksdud1*'){window.alert('관리자 비밀번호가 올바르지 않습니다.');return;}
+ adminAuthenticated=true;
+ showAdmin();
+}
 function showAdmin(){
+ if(!adminAuthenticated)return;
  if(state==='menu'||state==='admin')return;
  adminReturnState=state;
  state='admin';
@@ -253,6 +264,7 @@ function showAdmin(){
 }
 function closeAdmin(){
  $('admin').style.display='none';
+ adminAuthenticated=false;
  if(adminReturnState==='play'){
   state='play';
   $('pause').style.display='none';
@@ -283,7 +295,7 @@ $('spawnBtn').onclick=()=>{
 };
 $('flyBtn').onclick=()=>{flyMode=!flyMode;$('flyBtn').textContent=flyMode?'비행 끄기':'비행 켜기';P.vy=0;toast(flyMode?'비행 모드 활성화':'비행 모드 비활성화')};
 $('tpSpawn').onclick=()=>{P.x=32;P.y=1.5;P.z=32;P.vy=0;toast('시작 지점으로 이동했습니다')};
-document.addEventListener('keydown',e=>{if(e.code==='F2'&&state!=='menu'){e.preventDefault();e.stopPropagation();if($('admin').style.display==='flex')closeAdmin();else showAdmin()}});
+document.addEventListener('keydown',e=>{if(e.code==='Semicolon'&&state!=='menu'){e.preventDefault();e.stopPropagation();requestAdminLogin()}});
 let holdTimer=null,holdStart=0,holdDone=false;
 const hold=$('shutdownHold');
 function startHold(e){e.preventDefault();if($('shutdownPhrase').value.trim()!=='나는 이 사이트를 종료합니다'){$('shutdownStatus').textContent='확인 문구가 정확하지 않습니다.';return}holdStart=performance.now();holdDone=false;hold.classList.add('held');$('shutdownStatus').textContent='5초 유지 중...';holdTimer=setInterval(()=>{const left=Math.max(0,5-(performance.now()-holdStart)/1000);$('shutdownStatus').textContent='종료 확인까지 '+left.toFixed(1)+'초';if(left<=0){clearInterval(holdTimer);holdTimer=null;holdDone=true;$('shutdownStatus').textContent='확인 완료. 사이트를 종료합니다.';shutdownSite()}},50)}
