@@ -239,8 +239,29 @@ function showSettings(){document.exitPointerLock();$('settings').style.display='
 $('openSettings').onclick=showSettings;
 $('settingsClose').onclick=()=>{$('settings').style.display='none';if(state==='play')lock()};
 $('openAdmin').onclick=()=>showAdmin();
-$('adminClose').onclick=()=>{$('admin').style.display='none';if(state==='play')lock()};
-function showAdmin(){if(state==='menu')return;document.exitPointerLock();$('admin').style.display='flex';refreshAdmin()}
+$('adminClose').onclick=closeAdmin;
+let adminReturnState='play';
+function showAdmin(){
+ if(state==='menu'||state==='admin')return;
+ adminReturnState=state;
+ state='admin';
+ $('pause').style.display='none';
+ $('settings').style.display='none';
+ try{document.exitPointerLock()}catch(e){}
+ $('admin').style.display='flex';
+ refreshAdmin();
+}
+function closeAdmin(){
+ $('admin').style.display='none';
+ if(adminReturnState==='play'){
+  state='play';
+  $('pause').style.display='none';
+  lock();
+ }else{
+  state='pause';
+  $('pause').style.display='flex';
+ }
+}
 function refreshAdmin(){
  const root=$('adminPlayers');root.innerHTML='';
  const entries=[{id:'self',name:nick+' (나)',self:true},...Object.entries(mp?.peers||{}).map(([id,o])=>({id,name:o.n||'플레이어'}))];
@@ -262,7 +283,7 @@ $('spawnBtn').onclick=()=>{
 };
 $('flyBtn').onclick=()=>{flyMode=!flyMode;$('flyBtn').textContent=flyMode?'비행 끄기':'비행 켜기';P.vy=0;toast(flyMode?'비행 모드 활성화':'비행 모드 비활성화')};
 $('tpSpawn').onclick=()=>{P.x=32;P.y=1.5;P.z=32;P.vy=0;toast('시작 지점으로 이동했습니다')};
-document.addEventListener('keydown',e=>{if(e.code==='F2'&&state!=='menu'){e.preventDefault();if($('admin').style.display==='flex')$('admin').style.display='none';else showAdmin()}});
+document.addEventListener('keydown',e=>{if(e.code==='F2'&&state!=='menu'){e.preventDefault();e.stopPropagation();if($('admin').style.display==='flex')closeAdmin();else showAdmin()}});
 let holdTimer=null,holdStart=0,holdDone=false;
 const hold=$('shutdownHold');
 function startHold(e){e.preventDefault();if($('shutdownPhrase').value.trim()!=='나는 이 사이트를 종료합니다'){$('shutdownStatus').textContent='확인 문구가 정확하지 않습니다.';return}holdStart=performance.now();holdDone=false;hold.classList.add('held');$('shutdownStatus').textContent='5초 유지 중...';holdTimer=setInterval(()=>{const left=Math.max(0,5-(performance.now()-holdStart)/1000);$('shutdownStatus').textContent='종료 확인까지 '+left.toFixed(1)+'초';if(left<=0){clearInterval(holdTimer);holdTimer=null;holdDone=true;$('shutdownStatus').textContent='확인 완료. 사이트를 종료합니다.';shutdownSite()}},50)}
