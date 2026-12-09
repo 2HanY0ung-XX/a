@@ -54,11 +54,11 @@ body,button,input,select{font-family:"Malgun Gothic","Apple SD Gothic Neo",syste
 <div id="hud"><div id="money"></div><div id="stars"></div><div id="stat"></div><canvas id="radar" width="160" height="160"></canvas><div id="wep"></div><div id="dbg"></div><div id="top"><div id="tt"></div><div id="bar"><div id="fill"></div></div></div><div id="cross"></div><div id="mineb"><div id="mine"></div></div><div id="tip"></div><div id="toast"></div><div id="hot"></div><div id="rank" style="position:absolute;top:8px;right:10px;font-size:14px;line-height:1.5;background:#0006;padding:6px 10px;border-radius:8px;min-width:170px"></div><div id="buffs" style="position:absolute;left:10px;bottom:70px;font-size:13px"></div></div>
 <div id="stun"></div>
 <div class="ov" id="start" style="display:flex"><div class="card"><h2>🏙️ 도시 곡괭이</h2>
-<p style="margin:4px 0">초고층 아파트를 곡괭이로 부수고 들어가 노트북, TV, 드론, 모나리자 같은 물건과 자재를 모아 노점상에 파세요. 번 돈으로 곡괭이를 키우고 무기를 사요. 무기는 <b>기절</b>만 시켜요. 건물 안에는 주민과 경비원 NPC가 있어서 무기나 곡괭이로 쓰러뜨리면 돈을 얻어요. 90초마다 가능성 문제가 나오고, 맞히면 보너스 10,000원!</p>
+<p style="margin:4px 0">초고층 아파트를 곡괭이로 부수고 들어가 노트북, TV, 드론, 모나리자 같은 물건과 자재를 모아 노점상에 파세요. 번 돈으로 곡괭이를 키우고 무기를 사요. 무기는 <b>기절</b>만 시켜요. 건물 안에는 주민과 경비원 NPC가 있어서 무기나 곡괭이로 쓰러뜨리면 돈을 얻어요. 약 10×10 구역의 넓은 도시에서 탐험하고, 90초마다 가능성 문제가 나오고, 맞히면 보너스 10,000원!</p>
 <input class="in" id="nick" maxlength="12" placeholder="닉네임"><input class="in" id="addr" maxlength="30" placeholder="서버 이름 예: myroom.craft.io"><input class="in" id="wsurl" style="font-size:13px" placeholder="서버 연결 주소">
 <div><button class="b go" id="bjoin">서버 입장</button><button class="b" id="bmake">서버 만들기</button><button class="b" id="bsolo">혼자 하기</button><button class="b" id="bset">⚙ 설정</button></div>
 <div id="msg" style="margin:8px 0;font-weight:600;min-height:20px"></div>
-<small>WASD 이동 · Space 점프(계단은 자동으로 올라가요) · 좌클릭 캐기/공격 · F 물건 줍기 · 1 곡괭이 · 2 블록(우클릭 설치) · 3 무기 · 4 음식 · R/휠 바꾸기 · Tab 인벤토리 · E 노점상 · Q 문제 연습 · O 설정 · Z 그래픽 품질 · F2 관리자 패널(비밀번호) · G 날기(관리자) (렉이 심하면 자동으로 낮춰요)</small></div></div>
+<small>WASD 이동 · Space 점프(계단은 자동으로 올라가요) · 좌클릭 캐기/공격 · F 물건 줍기 · 1 곡괭이 · 2 블록(우클릭 설치) · 3 무기 · 4 음식 · R/휠 바꾸기 · Tab 인벤토리 · E 노점상 · Q 문제 연습 · O 설정 · Z 그래픽 품질 · F2 관리자 패널 · G 날기(관리자) (렉이 심하면 자동으로 낮춰요)</small></div></div>
 <div class="ov" id="pause"><div class="card"><h2>일시정지</h2><button class="b go" id="resume">계속하기</button><button class="b" id="pset">⚙ 설정</button><button class="b" id="padm">🛠 관리자 패널</button><button class="b" id="leave">나가기</button></div></div>
 <div class="ov" id="shop"><div class="card"><h2>🛒 노점상 <small>(E로 닫기)</small></h2><div id="sinfo" style="margin-bottom:8px"></div><div id="srows"></div><button class="b" id="sclose">닫기</button></div></div>
 <div class="ov" id="quiz"><div class="card"><h2>🎲 가능성 문제</h2><div id="qt" style="font-size:18px"></div><div id="vis"></div><div id="cs"></div><div id="fb" style="margin:8px 0;font-weight:600"></div><button class="b go" id="next" style="display:none">계속하기</button></div></div>
@@ -78,7 +78,7 @@ body,button,input,select{font-family:"Malgun Gothic","Apple SD Gothic Neo",syste
 <div class="ov" id="err" style="z-index:50"><div class="card"><h2>⚠ 오류가 생겼어요</h2><div id="emsg" style="font-size:13px;word-break:break-all;margin-bottom:8px"></div><button class="b go" id="eok">계속하기</button><button class="b" id="eset">설정 / 강제 종료</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const W=64,KX=128,KY=16384,K=(x,y,z)=>x+z*KX+y*KY,blocks=new Map(),$=id=>document.getElementById(id);
+const W=96,KX=128,KY=16384,K=(x,y,z)=>x+z*KX+y*KY,blocks=new Map(),$=id=>document.getElementById(id);
 const COLH=['#3b3b40','#bdb9b0','#a19f98','#a04a3a','#7fc8e8','#5f6d79','#a8742f','#e8e3d7','#9a6b3a'];
 const HARD={2:1,3:1.2,4:.5,5:2.5,7:.6,8:.8},VAL={2:100,3:150,4:200,5:600,7:60,8:80},NM={2:'콘크리트',3:'벽돌',4:'유리',5:'철근',7:'석고',8:'가구'};
 const PICK=[{m:1},{m:2,p:3000},{m:3.5,p:10000},{m:6,p:30000},{m:10,p:80000}],PCOL=['#999','#d0d4d8','#d4af37','#46c7d9','#a05bff'];
@@ -169,7 +169,7 @@ function killNpc(n,mine){if(n.dead)return;n.dead=true;n.g.visible=false;n.rev=no
   if(Math.random()<.35){const fi=Math.floor(Math.random()*5);food[fi]++;t+=' · '+FOODS[fi].n}toast(t);snd('coin');hb();ui();send({t:'npc',i:n.i})}}
 let H=[],edits={},dirty=false,P={x:32,y:1.01,z:32,vy:0,g:false,yaw:0,pitch:0};
 function gen(seed){const R=mul(seed);blocks.clear();loot.forEach(l=>scene.remove(l.g));loot.length=0;npcs.forEach(n=>scene.remove(n.g));npcs.length=0;
- for(let x=0;x<W;x++)for(let z=0;z<W;z++)blocks.set(K(x,0,z),((x>=4&&x<=29||x>=34&&x<=59)&&(z>=4&&z<=29||z>=34&&z<=59))?1:0);
+ for(let x=0;x<W;x++)for(let z=0;z<W;z++)blocks.set(K(x,0,z),((x>=4&&x<=29||x>=34&&x<=59)&&(z>=4&&z<=29||z>=34&&z<=59))||((x>=64&&x<=89)&&(z>=4&&z<=29||z>=34&&z<=59))||((x>=4&&x<=29||x>=34&&x<=59)&&(z>=64&&z<=89))||((x>=64&&x<=89)&&(z>=64&&z<=89))?1:0);
  for(const bx0 of[5,35])for(const bz of[5,35]){const FL=6,top=4*FL;
   for(let lx=0;lx<24;lx++)for(let lz=0;lz<24;lz++){const X=bx0+lx,Z=bz+lz,edge=lx===0||lz===0||lx===23||lz===23;
    for(let y=1;y<=top;y++){let t=-1;const fy=y%4;
@@ -192,14 +192,34 @@ function gen(seed){const R=mul(seed);blocks.clear();loot.forEach(l=>scene.remove
    for(let n=0;n<2;n++){const west=R()<.5,lz=8+Math.floor(R()*12),guard=R()<.3,ph=R()*6.28,pal=Math.floor(R()*6),per=9+R()*6,X=bx0+(west?10:14),Z=bz+lz;
     if(blocks.has(K(X,st,Z))||!blocks.has(K(X,st-1,Z)))continue;const m=npcModel(guard,pal);const hx=west?bx0+10.5:bx0+14,hz=Z+.5;m.g.position.set(hx,st,hz);scene.add(m.g);
     npcs.push({i:npcs.length,g:m.g,bar:m.bar,bg:m.bg,guard,hp:guard?12:6,max:guard?12:6,hx,hz,hy:st,x:hx,z:hz,rx:west?.7:.35,rz:2.2,ph,per,dead:false,rev:0,flash:0})}}}
+ // 초초초부자집: 대형 대저택
+ const put=(x,y,z,t)=>blocks.set(K(x,y,z),t);
+ for(let x=66;x<=87;x++)for(let z=5;z<=26;z++){
+  if(x===66||x===87||z===5||z===26)for(let y=1;y<=7;y++){
+   const door=z===5&&x>=75&&x<=78&&y<=2;if(!door)put(x,y,z,y===1?3:2);
+  }
+  if(x>=68&&x<=85&&z>=7&&z<=24&&(x+z)%4===0)put(x,1,z,8);
+ }
+ for(const y of [4,7])for(let x=67;x<=86;x++)for(let z=6;z<=25;z++)if(x===67||x===86||z===6||z===25)put(x,y,z,3);
+ for(const [x,z] of [[69,8],[84,8],[69,23],[84,23]])for(let y=1;y<=7;y++)put(x,y,z,6);
+ // 전자제품 할인점: 유리 전면과 진열대
+ for(let x=66;x<=87;x++)for(let z=35;z<=56;z++)if(x===66||x===87||z===35||z===56)for(let y=1;y<=4;y++)put(x,y,z,z===35&&x>=69&&x<=84&&y<=3?4:3);
+ for(let x=69;x<=84;x+=5)for(let z=40;z<=51;z+=5){put(x,1,z,8);put(x,2,z,8)}
+ // 하수구 입구와 지하 통로
+ for(let x=38;x<=42;x++)for(let z=68;z<=72;z++)blocks.delete(K(x,0,z));
+ for(let y=1;y<=5;y++){put(38,y,70,2);put(42,y,70,2);put(40,y,68,2);put(40,y,72,2)}
+ for(let x=40;x<=55;x++){for(let z=69;z<=71;z++)put(x,0,z,1);for(const z of [69,71]){put(x,1,z,2);put(x,2,z,2);put(x,3,z,2)}}
+ for(let y=1;y<=4;y++)scene.add(bx(.65,.07,.08,M(0x8a8f96,.4,.7),40,y,70.25));
+ const sign=(txt,x,z)=>{const cv=document.createElement('canvas');cv.width=512;cv.height=96;const g=cv.getContext('2d');g.fillStyle='#111e';g.fillRect(0,0,512,96);g.strokeStyle='#ff9f1a';g.lineWidth=8;g.strokeRect(4,4,504,88);g.font='bold 40px sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(txt,256,62);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.position.set(x,5,z);sp.scale.set(8,1.5,1);scene.add(sp)};
+ sign('초초초부자집',76,4);sign('전자제품 할인점',76,34);sign('하수구',40,67);
  for(let x=29;x<=34;x++)blocks.set(K(x,1,12),6);
  P.x=31+Math.random()*3;P.z=30+Math.random()*3;P.y=1.01;markAll()}
 const CH={},dset=new Set();
-function markDirty(k){const x=k%KX,z=Math.floor(k/KX)%KX,cx=x>>4,cz=z>>4;dset.add(cx+cz*4);if((x&15)===0&&cx>0)dset.add(cx-1+cz*4);if((x&15)===15&&cx<3)dset.add(cx+1+cz*4);if((z&15)===0&&cz>0)dset.add(cx+(cz-1)*4);if((z&15)===15&&cz<3)dset.add(cx+(cz+1)*4);dirty=true}
-function markAll(){for(let i=0;i<16;i++)dset.add(i);dirty=true}
+function markDirty(k){const x=k%KX,z=Math.floor(k/KX)%KX,cx=x>>4,cz=z>>4;const C=Math.ceil(W/16);dset.add(cx+cz*C);if((x&15)===0&&cx>0)dset.add(cx-1+cz*C);if((x&15)===15&&cx<C-1)dset.add(cx+1+cz*C);if((z&15)===0&&cz>0)dset.add(cx+(cz-1)*C);if((z&15)===15&&cz<C-1)dset.add(cx+(cz+1)*C);dirty=true}
+function markAll(){for(let i=0;i<Math.ceil(W/16)**2;i++)dset.add(i);dirty=true}
 const del=k=>{Map.prototype.delete.call(blocks,k);markDirty(k);for(const l of loot)if(!l.taken&&l.sup===k)fall(l)};
 function fall(l){l.sup=-1;const cx=Math.floor(l.x),cz=Math.floor(l.z);let ny=Math.max(1,Math.floor(l.y-.01));while(ny>1&&!blocks.has(K(cx,ny-1,cz)))ny--;l.y=ny;l.g.position.y=ny}
-function rebuildChunk(ci){const cx=ci%4,cz=(ci/4)|0,x0=cx*16,z0=cz*16,L=[[],[],[],[],[],[],[],[],[]];
+function rebuildChunk(ci){const C=Math.ceil(W/16),cx=ci%C,cz=(ci/C)|0,x0=cx*16,z0=cz*16,L=[[],[],[],[],[],[],[],[],[]];
  for(let x=x0;x<x0+16;x++)for(let z=z0;z<z0+16;z++)for(let y=0;y<30;y++){const k=K(x,y,z),t=blocks.get(k);if(t===undefined)continue;
   if(blocks.has(k+1)&&blocks.has(k-1)&&blocks.has(k+KX)&&blocks.has(k-KX)&&blocks.has(k+KY)&&(y===0||blocks.has(k-KY)))continue;L[t].push(k)}
  const arr=CH[ci]||(CH[ci]=[]),d=new THREE.Object3D(),c=new THREE.Color();
@@ -210,7 +230,7 @@ function rebuildChunk(ci){const cx=ci%4,cz=(ci/4)|0,x0=cx*16,z0=cz*16,L=[[],[],[
 function rebuild(){dirty=false;for(const ci of dset)rebuildChunk(ci);dset.clear()}
 const fru=new THREE.Frustum(),pm=new THREE.Matrix4(),cb=new THREE.Box3();
 function cullChunks(){cam.updateMatrixWorld();pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);fru.setFromProjectionMatrix(pm);
- for(const ci in CH){const cx=ci%4,cz=(ci/4)|0;cb.min.set(cx*16-10,0,cz*16-10);cb.max.set(cx*16+26,30,cz*16+26);const v=fru.intersectsBox(cb);for(const m of CH[ci])if(m)m.visible=v}}
+ for(const ci in CH){const C=Math.ceil(W/16),cx=ci%C,cz=(ci/C)|0;cb.min.set(cx*16-10,0,cz*16-10);cb.max.set(cx*16+26,30,cz*16+26);const v=fru.intersectsBox(cb);for(const m of CH[ci])if(m)m.visible=v}}
 const solid=(x,y,z)=>{x=Math.floor(x);y=Math.floor(y);z=Math.floor(z);return x<0||z<0||x>=W||z>=W||y<0||blocks.has(K(x,y,z))};
 const hit=(x,y,z)=>{if(noclip)return false;for(const a of[-.3,.3])for(const b of[-.3,.3])for(const h of[.02,.9,1.68])if(solid(x+a,y+h,z+b))return true;return false};
 // ---------- 균열·파편 ----------
@@ -260,7 +280,7 @@ function wModel(w){const g=new THREE.Group(),c=M(w.c,.4,.6),dk=M(0x22262b,.4,.6)
   case 'cannon':g.add(cy(.07,.09,.5,c,0,0,-.1,12),bx(.08,.14,.08,dk,0,-.12,.15));g.children[0].rotation.x=Math.PI/2;break;
   case 'taser':g.add(bx(.08,.14,.2,M(0xe8c200,.5),0,0,0),cy(.01,.01,.1,dk,-.025,.02,-.14,6),cy(.01,.01,.1,dk,.025,.02,-.14,6),bx(.06,.14,.06,dk,0,-.1,.06));g.children[1].rotation.x=g.children[2].rotation.x=Math.PI/2;break}
  if(w.k==='m')g.rotation.set(.5,0,-.35);return g}
-function showTool(){tmod[0].visible=sel===0;tBlock.visible=sel===1&&mat[bt]>0;if(tBlock.visible)tBlock.material.color.set(COLH[bt]);tFood.visible=sel===3&&food[fid]>0;if(tFood.visible)tFood.material.color.set(FOODS[fid].c);
+function showTool(){tmod[0].visible=sel===0;tBlock.visible=sel===1&&mat[bt]>0;if(tBlock.visible)tBlock.material.color.set(COLH[bt]);tFood.visible=sel===3&&food[fid]>0;if(tFood.visible){tFood.material.color.set(FOODS[fid].c);tFood.scale.set(1.8,1.8,1.8)}
  const w=curW();for(const id in tmodels)tmodels[id].visible=sel===2&&!!w&&id===w.id;if(sel===2&&w&&!tmodels[w.id]){tmodels[w.id]=wModel(w);tool.add(tmodels[w.id])}}
 // ---------- 상태 ----------
 let state='menu',money=0,mat={2:0,3:0,4:0,5:0,7:0,8:0},pl=0,own=new Set(),ammo={b:0,s:0,a:0,p:0,c:0,g:0},food=new Array(8).fill(0),enh={},buffs={},wid=null,fid=0,bt=2,firing=false,sel=0,cd=0,mining=false,mKey=-1,mProg=0,stunUntil=0,immune=0,nick='Player',mp=null,toastT=0,sw=0,shake=0,tickT=0,timer=90,correct=0;const keys={};
@@ -318,7 +338,7 @@ function shopUI(){const sm=buff('sell'),tot=Math.floor((Object.keys(mat).reduce(
  H('곡괭이');const nx=PICK[pl+1];row(nx?`곡괭이 Lv${pl+2} 업그레이드 (채굴 ${nx.m}배) — ${fm(nx.p)}`:'곡괭이 최고 레벨',!!nx&&money>=nx.p,()=>{money-=nx.p;pl++});
  H('무기 구매');WPN.forEach(w=>row(own.has(w.id)?`${w.n} 보유중`:`${w.n} — ${fm(w.p)} (기절 ${(w.stun/1000).toFixed(1)}초${w.k==='r'?' · '+AMMO[w.ammo][0]+' 필요':''})`,!own.has(w.id)&&money>=w.p,()=>{money-=w.p;own.add(w.id);if(!wid)wid=w.id}));
  H('탄약');for(const k in AMMO){const a=AMMO[k];row(`${a[0]} ${a[1]}개 — ${fm(a[2])}`,money>=a[2],()=>{money-=a[2];ammo[k]+=a[1]})}
- H('음식');FOODS.forEach((f,i)=>row(`${f.ic} ${f.n} — ${fm(f.p)} (${fdesc(f)})`,money>=f.p,()=>{money-=f.p;food[i]++}));
+ H('음식');FOODS.forEach((f,i)=>row(`${f.ic} ${f.n} — ${fm(f.p)} (${fdesc(f)})`,money>=f.p,()=>{money-=f.p;food[i]++;fid=i;sel=3;toast(`${f.ic} ${f.n} 구매 완료 · 4번 칸에 장착`)}));
  H('블록');row('콘크리트 블록 20개 — 1,500원',money>=1500,()=>{money-=1500;mat[2]+=20});
  H('강화 (확률! 실패할 수 있어요)');const er=(key,nm)=>{const lv=enh[key]||0;if(lv>=12){row(`${nm} +12 (최대)`,false,()=>{});return}const c=enhCost(lv);row(`${nm} +${lv} → +${lv+1} · 성공 ${EP[lv]}% · ${fm(c)}`+(lv>=5?' · 실패 시 −1':''),money>=c,()=>enhance(key,nm))};
  er('pick','곡괭이');WPN.filter(w=>own.has(w.id)).forEach(w=>er(w.id,w.n))}
@@ -348,7 +368,7 @@ function attack(){const t=now();if(t<cd)return;const w=sel===2?curW():null;if(se
   for(const n of npcs){if(n.dead||!n.g.visible)continue;const r=rayT(d,n.x,n.hy,n.z,ranged,rng);if(r!==null&&r<bd){bd=r;bn=n;best=null}}
   if(bn)nh.set(bn,(nh.get(bn)||0)+1);else if(best)peerHit=best;
   if(ranged&&tr<3){tr++;const e=cam.position.clone().add(d.clone().multiplyScalar((best||bn)?bd:Math.min(rng,30))),s0=cam.position.clone().add(new V3(0,-.2,0)),ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([s0,e]),new THREE.LineBasicMaterial({color:(w.s==='wand'||w.s==='taser')?0x66e0ff:0xffe066}));scene.add(ln);setTimeout(()=>scene.remove(ln),70)}}
- for(const[n,c]of nh){const x=dm*c;n.hp-=x;n.flash=.15;showBar(n);burst(n.x,n.hy+1.2,n.z,'#ffffff',8,4);send({t:'nd',i:n.i,d:Math.min(20,x)});if(n.hp<=0)killNpc(n,true)}
+ for(const[n,c]of nh){const x=dm*c;if(n.guard)n.aggroUntil=now()+25;n.hp-=x;n.flash=.15;showBar(n);burst(n.x,n.hy+1.2,n.z,'#ffffff',8,4);send({t:'nd',i:n.i,d:Math.min(20,x)});if(n.hp<=0)killNpc(n,true)}
  if(peerHit&&!nh.size){send({t:'hit',to:peerHit,ms:Math.round(stun)});const o=mp.peers[peerHit];burst(o.g.position.x,o.g.position.y+1.2,o.g.position.z,'#ffffff',14,4);toast('명중! '+o.n+' 기절')}}
 function placeBlock(){const t=target();if(!t||!t.p||(mat[bt]<1&&!infBlk))return;const[x,y,z]=t.p;if(x<0||z<0||x>=W||z>=W||y<1||y>40||blocks.has(K(x,y,z)))return;
  if(x+1>P.x-.3&&x<P.x+.3&&z+1>P.z-.3&&z<P.z+.3&&y+1>P.y&&y<P.y+1.7)return;
@@ -385,7 +405,7 @@ function fdesc(f){return Object.keys(f.e).map(k=>BN[k]+' ×'+f.e[k]).join(', ')+
 function pickMul(){return PICK[pl].m*(1+.15*(enh.pick||0))*buff('mine')}
 function fixBt(){if(mat[bt]<1){const a=BT.filter(t=>mat[t]>0);if(a.length)bt=a[0]}}
 let eatCd=0;
-function eat(i){const t=now();if(t<eatCd)return;if(food[i]<1){toast('먹을 음식이 없어요! 노점상에서 사거나 NPC에게서 얻어요');return}eatCd=t+.8;food[i]--;const f=FOODS[i];for(const k in f.e)buffs[k]={m:f.e[k],u:t+f.d};snd('eat');toast(`${f.ic} ${f.n} 냠냠! ${fdesc(f)}`);hb();ui()}
+function eat(i){const t=now();if(t<eatCd)return;if(food[i]<1){toast('먹을 음식이 없어요! 노점상에서 사거나 NPC에게서 얻어요');return}eatCd=t+.8;food[i]--;fid=i;sel=3;const f=FOODS[i];for(const k in f.e)buffs[k]={m:f.e[k],u:t+f.d};snd('eat');toast(`${f.ic} ${f.n} 냠냠! ${fdesc(f)}`);hb();ui()}
 function cycle(d){if(sel===1){const a=BT.filter(t=>mat[t]>0);if(a.length)bt=a[(Math.max(0,a.indexOf(bt))+d+a.length)%a.length]}
  else if(sel===2){const a=WPN.filter(w=>own.has(w.id));if(a.length){const i=a.findIndex(w=>w.id===wid);wid=a[(i+d+a.length)%a.length].id}}
  else if(sel===3){let n=0,i=fid;do{i=(i+d+FOODS.length)%FOODS.length;n++}while(food[i]<1&&n<=FOODS.length);fid=i}hb()}
@@ -397,7 +417,7 @@ $('invx').onclick=toggleInv;
 function invUI(){const c=$('invc');c.innerHTML='';const H=t=>{const h=document.createElement('div');h.style.cssText='font-weight:700;margin:10px 0 2px';h.textContent=t;c.appendChild(h)};
  H('🧱 블록 (선택 후 우클릭으로 설치)');const bl=BT.filter(t=>mat[t]>0);if(!bl.length)c.appendChild(document.createTextNode('블록이 없어요. 건물을 부수면 모여요.'));bl.forEach(t=>mkB(c,`${NM[t]} ${mat[t]}`+(t===bt?' ✔':''),()=>{bt=t;sel=1;hb();invUI()}));
  H('⚔ 무기 (선택하면 3번 칸에 들어가요)');const ow=WPN.filter(w=>own.has(w.id));if(!ow.length)c.appendChild(document.createTextNode('무기가 없어요. 노점상에서 사세요.'));ow.forEach(w=>mkB(c,`${w.n} +${enh[w.id]||0}`+(w.k==='r'?` (${Math.floor(ammo[w.ammo])}발)`:'')+(w.id===wid?' ✔':''),()=>{wid=w.id;sel=2;hb();invUI()}));
- H('🍽 음식 (누르면 먹어요)');const fl=FOODS.map((f,i)=>food[i]>0?i:-1).filter(i=>i>=0);if(!fl.length)c.appendChild(document.createTextNode('음식이 없어요.'));fl.forEach(i=>mkB(c,`${FOODS[i].ic} ${FOODS[i].n} ${food[i]}`,()=>{fid=i;eat(i);invUI()}));
+ H('🍽 음식 (누르면 먹어요)');const fl=FOODS.map((f,i)=>food[i]>0?i:-1).filter(i=>i>=0);if(!fl.length)c.appendChild(document.createTextNode('음식이 없어요.'));fl.forEach(i=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0';c.appendChild(r);const t=document.createElement('span');t.textContent=`${FOODS[i].ic} ${FOODS[i].n} ×${food[i]}`;r.appendChild(t);mkB(r,'장착 (4번 칸)',()=>{fid=i;sel=3;hb();toast(FOODS[i].n+' 장착 완료')});mkB(r,'먹기',()=>{fid=i;sel=3;eat(i);invUI()})});
  H('📦 물건');c.appendChild(document.createTextNode(lootInv.map((n,i)=>n?LOOT[i][0]+' '+n:'').filter(Boolean).join(' · ')||'없어요'))}
 function rank(){const L=[{n:nick+' (나)',m:money,me:1}];if(mp)for(const id in mp.peers){const o=mp.peers[id];L.push({n:o.n,m:(o.t&&o.t.m)||0})}L.sort((a,b)=>b.m-a.m);const ic=['🥇','🥈','🥉','4.','5.'],me=L.findIndex(e=>e.me);
  $('rank').innerHTML='<b>💰 부자 순위</b><br>'+L.slice(0,5).map((e,i)=>`<span style="${e.me?'color:#ffe066':''}">${ic[i]} ${e.n.replace(/[<>&]/g,'')} — ${fm(e.m)}</span>`).join('<br>')+(me>=5?`<br>… 나: ${me+1}위`:'')}
@@ -425,14 +445,14 @@ function quitSite(){window.__quit=true;try{if(mp)mp.ws.close()}catch(e){}try{win
 let errT=0;function showErr(m){if(window.__quit||performance.now()<errT)return;errT=performance.now()+5000;try{document.exitPointerLock()}catch(e){}$('emsg').textContent=String(m).slice(0,300);$('err').style.display='flex'}
 addEventListener('error',e=>{if(e.target&&e.target!==window)return;showErr(e.message)});addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));$('eok').onclick=()=>$('err').style.display='none';
 // ---------- GTA 스타일 관리자 메뉴 ----------
-const ADMIN_PW='admin1234'; // ← 관리자 비밀번호. 원하는 값으로 바꾸세요 (혼자 하기 / 방을 만든 사람은 비밀번호 없이 열려요)
+const ADMIN_PW=''; // 관리자 비밀번호 사용 안 함
 const rcv=$('radar'),rg=rcv.getContext('2d');let rT=0;
 function drawRadar(nw){if(nw<rT)return;rT=nw+.08;const S=2.4;rg.clearRect(0,0,160,160);rg.save();rg.beginPath();rg.arc(80,80,80,0,7);rg.clip();rg.fillStyle='#232a33';rg.fillRect(0,0,160,160);
- rg.translate(80,80);rg.rotate(P.yaw);rg.scale(S,S);rg.translate(-P.x,-P.z);rg.fillStyle='#3a424d';rg.fillRect(0,0,64,64);rg.fillStyle='#14181d';for(const bx of[5,35])for(const bz of[5,35])rg.fillRect(bx,bz,24,24);
+ rg.translate(80,80);rg.rotate(P.yaw);rg.scale(S,S);rg.translate(-P.x,-P.z);rg.fillStyle='#3a424d';rg.fillRect(0,0,W,W);rg.fillStyle='#14181d';for(const bx of[5,35])for(const bz of[5,35])rg.fillRect(bx,bz,24,24);
  rg.fillStyle='#ff9f1a';rg.fillRect(31,10,2,2);for(const n of npcs){if(n.dead||Math.abs(n.hy-P.y)>5)continue;rg.fillStyle=n.guard?'#ff5252':'#ffffff';rg.fillRect(n.x-.6,n.z-.6,1.2,1.2)}
  if(mp)for(const id in mp.peers){const o=mp.peers[id];rg.fillStyle='#4aa8ff';rg.fillRect(o.g.position.x-.9,o.g.position.z-.9,1.8,1.8)}
  rg.restore();rg.fillStyle='#fff';rg.strokeStyle='#000';rg.lineWidth=2;rg.beginPath();rg.moveTo(80,68);rg.lineTo(87,90);rg.lineTo(80,85);rg.lineTo(73,90);rg.closePath();rg.stroke();rg.fill()}
-function openAdmin(){state='adm';mining=false;firing=false;document.exitPointerLock();showTab(isAdmin?atab:'login');$('admin').style.display='flex'}
+function openAdmin(){isAdmin=true;state='adm';mining=false;firing=false;document.exitPointerLock();showTab(atab);$('admin').style.display='flex'}
 function closeAdmin(){$('admin').style.display='none';state='play';lock()}$('aclose').onclick=closeAdmin;
 $('padm').onclick=()=>{$('pause').style.display='none';openAdmin()};$('asearch').addEventListener('input',()=>showTab(atab));
 const mkB=(p,t,fn)=>{const b=document.createElement('button');b.className='b';b.textContent=t;b.style.cssText='padding:6px 10px;font-size:14px';b.onclick=fn;p.appendChild(b);return b};
@@ -515,12 +535,10 @@ function buildCmds(){const L=[],c=(cat,name,fn,get,radio)=>L.push({cat,name,fn,g
  c('시스템','알림 테스트',()=>toast('📢 관리자 알림 테스트'));c('시스템','돈 소리 재생',()=>snd('coin'));
  return L}
 const CATS=['능력','환경','이동','지급','버프','전투','월드','NPC','시스템','아이템','사람'];
-function showTab(t){if(!isAdmin)t='login';atab=t==='login'?atab:t;if(!CMD)CMD=buildCmds();const el=$('apanel'),sv=$('asearch').value.trim();el.innerHTML='';$('acnt').textContent=`기능 ${CMD.length}개 + 아이템 ${LOOT.length}종`;
+function showTab(t){isAdmin=true;atab=t==='login'?atab:t;if(!CMD)CMD=buildCmds();const el=$('apanel'),sv=$('asearch').value.trim();el.innerHTML='';$('acnt').textContent=`기능 ${CMD.length}개 + 아이템 ${LOOT.length}종`;
  const cc=$('acats');cc.innerHTML='';CATS.forEach(n=>{const b=document.createElement('button');b.className='cat'+(n===t&&!sv?' on':'');const cnt=CMD.filter(x=>x.cat===n).length;b.textContent=n+(cnt?` (${cnt})`:n==='아이템'?` (${LOOT.length})`:'');b.onclick=()=>{$('asearch').value='';showTab(n)};cc.appendChild(b)});
  const H=x=>{const h=document.createElement('div');h.style.cssText='font-weight:700;margin:12px 0 4px';h.textContent=x;el.appendChild(h)},N=x=>{const d=document.createElement('div');d.style.cssText='font-size:13px;opacity:.8;margin:4px 0';d.textContent=x;el.appendChild(d)};
- if(t==='login'){H('🔒 관리자 비밀번호');const q=document.createElement('input');q.type='password';q.className='in';q.placeholder='비밀번호';el.appendChild(q);const m2=document.createElement('div');m2.style.cssText='min-height:20px;margin:4px 0';el.appendChild(m2);
-  const go=()=>{if(q.value===ADMIN_PW){isAdmin=true;toast('관리자 모드 켜짐');showTab(atab)}else{m2.textContent='비밀번호가 달라요.';q.value=''}};mkB(el,'확인',go);q.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>q.focus&&q.focus(),50);
-  N('비밀번호는 index.html 맨 위쪽 ADMIN_PW 값이에요. 혼자 하기와 방을 만든 사람은 비밀번호 없이 열려요.');return}
+ if(t==='login')t='능력';
  const grid=list=>{const g=document.createElement('div');g.className='cgrid';el.appendChild(g);const bs=[];const lab=x=>{const on=x.get?!!x.get():false;return (x.radio?(on?'▶ ':''):(x.get?(on?'✅ ':'⬜ '):''))+(sv?x.cat+' · ':'')+x.name};
   list.forEach(x=>{const b=mkB(g,lab(x),()=>{try{x.fn()}catch(e){toast('⚠ '+e.message)}bs.forEach(([bb,xx])=>bb.textContent=lab(xx));if(!x.get)toast('🛠 '+x.name)});b.className='b cmd';bs.push([b,x])});if(!list.length)N('찾는 기능이 없어요.')};
  if(sv){grid(CMD.filter(x=>(x.cat+' '+x.name).includes(sv)));return}
@@ -536,8 +554,14 @@ function showTab(t){if(!isAdmin)t='login';atab=t==='login'?atab:t;if(!CMD)CMD=bu
  grid(CMD.filter(x=>x.cat===t))}
 
 function updNpcs(dt){const t=npcFreeze?npcT0:Date.now()/1000,nw=now();for(const n of npcs){if(n.dead){if(nw>n.rev){n.dead=false;n.hp=n.max;n.g.visible=true;n.bar.visible=n.bg.visible=false}else continue}
- const w=6.283/n.per,a=w*t+n.ph,x=n.hx+n.rx*Math.sin(a),z=n.hz+n.rz*Math.cos(a),near=Math.abs(x-P.x)<45&&Math.abs(z-P.z)<45&&Math.abs(n.hy-P.y)<16;n.g.visible=near&&!npcHide;n.x=x;n.z=z;if(!near)continue;
- const dx=n.rx*w*Math.cos(a),dz=-n.rz*w*Math.sin(a);n.g.position.set(x,n.hy,z);n.g.rotation.y=Math.atan2(-dx,-dz);walk(n.g,Math.min(3.5,Math.hypot(dx,dz)*.9),dt);n.flash=Math.max(0,n.flash-dt);n.g.scale.setScalar(n.flash>0?1.1:1)}}
+ const w=6.283/n.per,a=w*t+n.ph;let x=n.hx+n.rx*Math.sin(a),z=n.hz+n.rz*Math.cos(a),near=Math.abs(x-P.x)<45&&Math.abs(z-P.z)<45&&Math.abs(n.hy-P.y)<16;
+ if(n.guard&&n.aggroUntil>nw&&!npcFreeze&&!npcHide&&Math.abs(n.hy-P.y)<3){
+  const dxp=P.x-x,dzp=P.z-z,dist=Math.hypot(dxp,dzp);
+  if(dist>1.5){const step=Math.min(dist-1.3,dt*3.2);x+=dxp/dist*step;z+=dzp/dist*step}
+  else if(nw>(n.nextStrike||0)&&nw>=stunUntil){stunUntil=nw+.85;n.nextStrike=nw+2.2;toast('🚨 경호원에게 제압당했어요!');snd('stun')}
+ }
+ n.g.visible=near&&!npcHide;n.x=x;n.z=z;if(!near)continue;
+ const dx=n.guard&&n.aggroUntil>nw?P.x-x:n.rx*w*Math.cos(a),dz=n.guard&&n.aggroUntil>nw?P.z-z:-n.rz*w*Math.sin(a);n.g.position.set(x,n.hy,z);n.g.rotation.y=Math.atan2(-dx,-dz);walk(n.g,Math.min(3.5,Math.hypot(dx,dz)*.9),dt);n.flash=Math.max(0,n.flash-dt);n.g.scale.setScalar(n.flash>0?1.1:1)}}
 let ql=0,qa=0,qn=0,qc=0,fr=0;const QL=[[1.25,2048,true],[1,1024,true],[.85,512,true],[.7,0,false]];
 function setQ(n){ql=n;const L=QL[n];ren.setPixelRatio(Math.min(devicePixelRatio,L[0]));ren.setSize(innerWidth,innerHeight);sun.castShadow=L[2];if(L[2]){sun.shadow.mapSize.set(L[1],L[1]);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
 function quality(dt){if(state!=='play')return;qa+=dt;qn++;if(qn>=90){const av=qa/qn;qa=qn=0;if(qc>0){qc--;return}if(av>.027&&ql<3){setQ(ql+1);qc=2;toast('렉을 줄이려고 그래픽을 낮췄어요 (Z로 바꿀 수 있어요)')}}}
